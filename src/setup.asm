@@ -1,18 +1,18 @@
 section .data
-    byte_value      db 0x2A
-    word_value      dw 0x1234
-    dword_value     dd 0x12345678
-    qword_value     dq 0x1122334455667788
-    first_number    dq 125
-    second_number   dq 8
-    signed_number   dq -37
-    MULTIPLIER equ 3
+    number dq 67
 section .bss
+    result resq 1
 section .text
     global main
 main:
+    ; Set up the stack frame
     push rbp
     mov rbp, rsp
+    ; Transfer the value from memory to a register
+    mov rax, [rel number]
+    ; Store the value in memory
+    mov [rel result], rax
+    ; Finish the program
     xor eax, eax
     pop rbp
     ret
