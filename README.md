@@ -109,9 +109,10 @@ Signed integers can store negative values, zero, and positive values.
 
 #### 5. How is a negative integer represented using two’s complement?
 
-A negative integer is stored using two’s complement.  
-This is the standard way to store signed integers in memory.  
-In this program, `-37` is stored as a signed value.
+To represent a negative number using two's complement,
+all bits of the positive number are inverted, and then
+one is added. In 64-bit form, -37 is stored as
+0xFFFFFFFFFFFFFFDB.
 
 #### 6. Why does x86-64 use little-endian byte ordering?
 
@@ -119,6 +120,8 @@ In little-endian order, the lowest byte is stored at the lowest memory address.
 For the value `0x1122334455667788`, the bytes in memory are stored in reverse byte order:
 
 `88 77 66 55 44 33 22 11`
+
+x86-64 uses little-endian order because it follows the design of earlier x86 processors. This order allows the lowest part of a number to be accessed at its starting memory address.
 
 #### 7. Explain the difference between a CPU register and a memory location.
 
@@ -181,12 +184,13 @@ The memory check showed that all copied values were correct.
 In Part C, I used registers to do arithmetic operations and saved each result in memory.
 
 The program performed:
+- ADD adds the second value to the first value.
+- SUB subtracts the second value from the first value.
+- IMUL multiplies two integer values.
+- DIV performs unsigned division. RDX is cleared before division.
+- Signed addition uses ADD to add a positive value to a negative value.
 
-- addition;
-- subtraction;
-- multiplication;
-- unsigned division;
-- signed addition.
+All results are stored in separate memory locations.
 
 ### Division Check
 
