@@ -34,7 +34,7 @@ I also used **GitHub Desktop** and **Visual Studio Code** to manage the project 
 Before the main task, I created a simple program called `setup.asm`.  
 This program moved the value `67` from memory to the `RAX` register and then stored it in another memory location.
 
-![Environment Setup](docs/screenshots/01_setup.png)
+![Environment Setup](docs/screenshots/setup.png)
 
 ### Program Sections
 
